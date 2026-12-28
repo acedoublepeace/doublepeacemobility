@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="Fahrer-Check von DoublePeace Mobility: 5 ehrliche Fragen für angehende Überführungsfahrer. Ergebnis mit Score, kein Einkommensversprechen, keine Anmeldung." />
+<link rel="icon" href="data:," />
+<title>Fahrer-Check – Passt Überführung wirklich zu dir? | DoublePeace Mobility</title>
+<style>
+  :root{
+    --bg:#160710;
+    --bg-2:#240a18;
+    --card:#2b0e1e;
+    --card-2:#351228;
+    --line:rgba(255,255,255,.14);
+    --ink:#fff7fa;
+    --soft:#e8c7d4;
+    --muted:#c99aab;
+    --pink:#ff2e88;
+    --pink-2:#ff5ca3;
+    --bordeaux:#6d1030;
+    --gold:#ffc2d9;
+    --ok:#3ddc97;
+    --warn:#ffb020;
+    --bad:#ff5a5a;
+    --radius:20px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:
+      radial-gradient(900px 520px at 85% -10%, rgba(255,46,136,.28), transparent 60%),
+      radial-gradient(760px 520px at -10% 22%, rgba(109,16,48,.55), transparent 62%),
+      linear-gradient(180deg,var(--bg-2),var(--bg) 42%,#10040c);
+    min-height:100vh;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  button{font:inherit;cursor:pointer}
+  .wrap{width:min(760px,100% - 32px);margin:0 auto}
+  /* ---------- Kopf ---------- */
+  .topbar{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:18px 0 6px;flex-wrap:wrap;
+  }
+  .brand{font-weight:800;letter-spacing:.02em;font-size:15px}
+  .brand span{color:var(--pink-2)}
+  .ad-tag{
+    display:inline-flex;align-items:center;gap:6px;
+    border:1px solid rgba(255,92,163,.55);color:var(--gold);
+    background:rgba(255,46,136,.12);
+    padding:6px 11px;border-radius:999px;font-size:12.5px;font-weight:700;
+  }
+  /* ---------- Hero ---------- */
+  .hero{padding:26px 0 20px}
+  .kicker{color:var(--pink-2);font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 10px}
+  h1{margin:0;font-size:clamp(32px,8.5vw,52px);line-height:1.06;letter-spacing:-.02em;font-weight:850}
+  h1 .hl{color:var(--pink-2)}
+  .lead{color:var(--soft);font-size:17px;line-height:1.55;margin:14px 0 0;max-width:36em}
+  .lead strong{color:var(--ink)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+  .chips li{
+    border:1px solid var(--line);background:rgba(255,255,255,.05);
+    padding:7px 12px;border-radius:999px;font-size:13px;color:var(--soft);font-weight:600;
+  }
+  /* ---------- Quiz ---------- */
+  .quiz{
+    margin:22px 0 8px;background:linear-gradient(180deg,var(--card-2),var(--card));
+    border:1px solid var(--line);border-radius:24px;padding:22px;
+    box-shadow:0 24px 60px rgba(0,0,0,.45);
+  }
+  .progress-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+  .progress-label{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+  .back-btn{
+    background:none;border:none;color:var(--soft);font-size:14px;font-weight:700;
+    padding:8px 4px;min-height:36px;
+  }
+  .back-btn[hidden]{display:none}
+  .progress{height:8px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden;margin-bottom:22px}
+  .progress-bar{height:100%;width:20%;border-radius:999px;background:linear-gradient(90deg,var(--bordeaux),var(--pink));transition:width .35s ease}
+  .q-title{margin:0 0 6px;font-size:clamp(21px,5.6vw,27px);line-height:1.25;font-weight:800;letter-spacing:-.01em}
+  .q-sub{margin:0 0 18px;color:var(--soft);font-size:15px;line-height:1.5}
+  .options{display:grid;gap:10px}
+  .option{
+    display:flex;align-items:center;gap:12px;text-align:left;width:100%;
+    background:rgba(255,255,255,.05);color:var(--ink);
+    border:1.5px solid var(--line);border-radius:16px;
+    padding:16px;min-height:60px;font-size:16px;font-weight:650;line-height:1.35;
+    transition:border-color .15s ease,background .15s ease,transform .1s ease;
+  }
+  .option:hover{border-color:rgba(255,92,163,.7);background:rgba(255,46,136,.1)}
+  .option:active{transform:scale(.99)}
+  .option:focus-visible,.cta:focus-visible,.back-btn:focus-visible,.restart:focus-visible,a:focus-visible{
+    outline:3px solid var(--pink-2);outline-offset:2px;
+  }
+  .option .dot{
+    flex:0 0 auto;width:22px;height:22px;border-radius:50%;
+    border:2px solid var(--muted);display:grid;place-items:center;
+  }
+  .option.selected{border-color:var(--pink);background:rgba(255,46,136,.16)}
+  .option.selected .dot{border-color:var(--pink);background:var(--pink)}
+  .option.selected .dot::after{content:"";width:8px;height:8px;border-radius:50%;background:#fff}
+  .quiz-note{margin:16px 0 0;font-size:13px;color:var(--muted);line-height:1.5}
+  /* ---------- Ergebnis ---------- */
+  .result[hidden]{display:none}
+  .score-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .score-badge{
+    flex:0 0 auto;width:104px;height:104px;border-radius:50%;
+    display:grid;place-items:center;text-align:center;
+    background:conic-gradient(var(--pink) calc(var(--p,0)*1%),rgba(255,255,255,.12) 0);
+    position:relative;
+  }
+  .score-badge::before{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--card)}
+  .score-inner{position:relative;line-height:1}
+  .score-num{font-size:34px;font-weight:850}
+  .score-of{font-size:13px;color:var(--muted);font-weight:700}
+  .result h2{margin:0 0 8px;font-size:clamp(24px,6vw,32px);line-height:1.15;letter-spacing:-.01em}
+  .result .verdict{margin:0;color:var(--soft);font-size:16px;line-height:1.55;max-width:34em}
+  .gaps{margin:20px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+  .gaps li{
+    display:flex;gap:11px;align-items:flex-start;
+    background:rgba(255,255,255,.05);border:1px solid var(--line);
+    border-radius:14px;padding:13px 15px;font-size:15px;line-height:1.5;color:var(--soft);
+  }
+  .gaps li strong{color:var(--ink)}
+  .gaps .mark{flex:0 0 auto;margin-top:1px;font-weight:850}
+  .mark.ok{color:var(--ok)} .mark.warn{color:var(--warn)} .mark.bad{color:var(--bad)}
+  .next-step{margin:18px 0 0;font-size:15.5px;line-height:1.55;color:var(--soft)}
+  .next-step strong{color:var(--ink)}
+  /* ---------- CTAs ---------- */
+  .ctas{display:grid;gap:12px;margin-top:22px}
+  .cta{
+    display:block;text-align:center;text-decoration:none;border-radius:16px;
+    padding:17px 18px;font-size:17px;font-weight:800;line-height:1.3;min-height:60px;
+  }
+  .cta small{display:block;font-size:13.5px;font-weight:600;margin-top:4px;opacity:.92}
+  .cta-wa{background:linear-gradient(135deg,#ff2e88,#c2185b);color:#fff;box-shadow:0 14px 34px rgba(255,46,136,.35)}
+  .cta-wa:hover{background:linear-gradient(135deg,#ff5ca3,#d81b60)}
+  .cta-shop{background:rgba(255,255,255,.06);border:1.5px solid rgba(255,92,163,.6);color:var(--ink)}
+  .cta-shop:hover{background:rgba(255,46,136,.12)}
+  .cta-label{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin:4px 0 -4px}
+  .restart{
+    margin-top:16px;background:none;border:none;color:var(--soft);
+    font-size:15px;font-weight:700;text-decoration:underline;text-underline-offset:3px;
+    padding:10px 4px;min-height:40px;
+  }
+  /* ---------- Abschnitte ---------- */
+  section.block{padding:34px 0 6px}
+  section.block h2{margin:0 0 12px;font-size:clamp(22px,5.6vw,30px);letter-spacing:-.01em;line-height:1.2}
+  section.block p{color:var(--soft);line-height:1.6;font-size:16px;margin:0 0 12px}
+  .formula{
+    background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:18px;
+    padding:18px;font-size:16px;line-height:1.75;color:var(--soft);
+  }
+  .formula strong{color:var(--ink)}
+  .formula .minus{color:var(--pink-2);font-weight:850}
+  .formula .eq{color:var(--gold);font-weight:850}
+  .honest{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+  .honest li{
+    display:flex;gap:11px;align-items:flex-start;color:var(--soft);
+    font-size:15.5px;line-height:1.55;
+    background:rgba(255,255,255,.04);border:1px solid var(--line);
+    border-radius:14px;padding:13px 15px;
+  }
+  .honest strong{color:var(--ink)}
+  .honest .mark{flex:0 0 auto;font-weight:850;color:var(--pink-2);margin-top:1px}
+  .starter-box{
+    background:linear-gradient(180deg,var(--card-2),var(--card));
+    border:1px solid rgba(255,92,163,.4);border-radius:20px;padding:22px;
+  }
+  .starter-box .price{font-size:30px;font-weight:850;margin:2px 0 8px}
+  .starter-box .price span{font-size:15px;color:var(--muted);font-weight:700}
+  .starter-box ul{margin:10px 0 0;padding-left:20px;color:var(--soft);line-height:1.65;font-size:15.5px}
+  /* ---------- Footer ---------- */
+  footer{padding:40px 0 34px;margin-top:34px;border-top:1px solid var(--line)}
+  footer p{color:var(--muted);font-size:13.5px;line-height:1.6;margin:0 0 10px}
+  .foot-links{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0 0 14px}
+  .foot-links a{
+    color:var(--soft);font-weight:700;font-size:15px;text-decoration:none;
+    padding:8px 2px;min-height:36px;display:inline-flex;align-items:center;
+  }
+  .foot-links a:hover{color:var(--pink-2);text-decoration:underline;text-underline-offset:3px}
+  @media (min-width:640px){
+    .quiz{padding:30px}
+    .ctas{grid-template-columns:1fr 1fr;align-items:stretch}
+    .cta-label{grid-column:1/-1}
+    .cta{display:flex;flex-direction:column;justify-content:center}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .progress-bar,.option{transition:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="topbar">
+    <div class="brand">DoublePeace <span>Mobility</span></div>
+    <span class="ad-tag">Werbung · eigenes Produkt</span>
+  </header>
+
+  <div class="hero">
+    <p class="kicker">Fahrer-Check</p>
+    <h1>Passt Überführung <span class="hl">wirklich</span> zu dir?</h1>
+    <p class="lead">5 ehrliche Fragen, ein ehrliches Ergebnis. <strong>Kein Einkommensversprechen, kein „schnell reich“</strong> – sondern der Check, ob deine Voraussetzungen stimmen, bevor du den ersten Auftrag annimmst.</p>
+    <ul class="chips">
+      <li>Ca. 2 Minuten</li>
+      <li>Keine Anmeldung</li>
+      <li>Antworten werden nicht gespeichert</li>
+      <li>Kein Tracking auf dieser Seite</li>
+    </ul>
+  </div>
+
+  <main>
+    <!-- Quiz -->
+    <div class="quiz" id="quizBox">
+      <div id="questionView">
+        <div class="progress-row">
+          <span class="progress-label" id="progressLabel">Frage 1 von 5</span>
+          <button type="button" class="back-btn" id="backBtn" hidden>← Zurück</button>
+        </div>
+        <div class="progress" role="progressbar" aria-label="Fortschritt" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" id="progressBarWrap">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <h2 class="q-title" id="qTitle" tabindex="-1"></h2>
+        <p class="q-sub" id="qSub"></p>
+        <div class="options" id="options"></div>
+        <p class="quiz-note">Antworte ehrlich – das Ergebnis sieht nur du. Deine Antworten bleiben in diesem Browser-Tab und werden weder gespeichert noch gesendet.</p>
+      </div>
+
+      <!-- Ergebnis -->
+      <div class="result" id="resultView" hidden aria-live="polite">
+        <div class="score-row">
+          <div class="score-badge" id="scoreBadge" style="--p:0" aria-hidden="true">
+            <div class="score-inner">
+              <div class="score-num" id="scoreNum">0</div>
+              <div class="score-of">von 10</div>
+            </div>
+          </div>
+          <div>
+            <h2 id="resultTitle" tabindex="-1"></h2>
+            <p class="verdict" id="resultVerdict"></p>
+          </div>
+        </div>
+
+        <ul class="gaps" id="gapList"></ul>
+
+        <p class="next-step" id="nextStep"></p>
+
+        <div class="ctas">
+          <a class="cta cta-wa" href="https://wa.me/4917630154793?text=RECHNER" target="_blank" rel="noopener">
+            Gratis-Checkliste per WhatsApp
+            <small>Codewort RECHNER ist schon eingetragen – einfach senden</small>
+          </a>
+          <div>
+            <p class="cta-label">Werbung · eigenes Produkt</p>
+            <a class="cta cta-shop" href="https://lasser.gumroad.com/l/nmzoda" target="_blank" rel="noopener" style="margin-top:8px">
+              Starter-Paket für 29&nbsp;€ auf Gumroad
+              <small>Preis-/Gewinnrechner + Checklisten &amp; Vorlagen</small>
+            </a>
+          </div>
+        </div>
+
+        <button type="button" class="restart" id="restartBtn">Check noch einmal machen</button>
+      </div>
+    </div>
+
+    <!-- Ehrliche Rechnung -->
+    <section class="block" aria-labelledby="rechnungH">
+      <h2 id="rechnungH">Die Rechnung, die zählt</h2>
+      <p>Ein Auftrag über 250&nbsp;€ heißt nicht 250&nbsp;€ Verdienst. Ehrlich wird es erst, wenn alles drin ist:</p>
+      <div class="formula">
+        <strong>Auftragspreis</strong><br>
+        <span class="minus">−</span> Anfahrt zum Fahrzeug<br>
+        <span class="minus">−</span> Rückfahrt nach der Abgabe<br>
+        <span class="minus">−</span> Kraftstoff / Laden &amp; Maut<br>
+        <span class="minus">−</span> Hotel, Verpflegung, Wartezeit<br>
+        <span class="eq">= das, was wirklich bleibt</span> – vor Steuern und Abgaben.
+      </div>
+      <p style="margin-top:14px">Genau dafür ist der Rechner da: erst durchrechnen, dann zusagen. Nicht umgekehrt.</p>
+    </section>
+
+    <!-- Was der Check nicht ist -->
+    <section class="block" aria-labelledby="ehrlichH">
+      <h2 id="ehrlichH">Ehrlich gesagt</h2>
+      <ul class="honest">
+        <li><span class="mark">✕</span><span><strong>Kein Einkommensversprechen.</strong> Ob und wie viel du verdienst, hängt von Aufträgen, Preisen, Kosten und deiner Situation ab. Niemand kann dir das garantieren – wir auch nicht.</span></li>
+        <li><span class="mark">✕</span><span><strong>Kein Kurs, keine Auftragsvermittlung.</strong> Der Check und das Starter-Paket sind Werkzeuge zum Rechnen und Vorbereiten – keine Ausbildung und keine Jobgarantie.</span></li>
+        <li><span class="mark">✕</span><span><strong>Keine Steuer- oder Rechtsberatung.</strong> Gewerbe, Versicherung, rote Kennzeichen und Steuern klärst du mit Finanzamt, Versicherung und ggf. Steuerberater/Anwalt für deinen Fall.</span></li>
+        <li><span class="mark">✓</span><span><strong>Was du bekommst:</strong> eine klare Einschätzung deiner Voraussetzungen und die Rechnung, mit der du jeden Auftrag ehrlich prüfen kannst.</span></li>
+      </ul>
+    </section>
+
+    <!-- Starter -->
+    <section class="block" aria-labelledby="starterH">
+      <div class="starter-box">
+        <p class="cta-label" style="margin:0">Werbung · eigenes Produkt</p>
+        <h2 id="starterH" style="margin-top:8px">Starter-Paket für Überführungsfahrer</h2>
+        <p class="price">29&nbsp;€ <span>einmalig · über Gumroad</span></p>
+        <p>Für den Einstieg, wenn du Aufträge nicht nach Bauchgefühl, sondern nach Rechnung annehmen willst:</p>
+        <ul>
+          <li>Preis-/Gewinnrechner als Web-App und Excel-Datei</li>
+          <li>Checklisten und Vorlagen als PDF und Markdown</li>
+          <li>Digitaler Download direkt nach dem Kauf über Gumroad</li>
+        </ul>
+        <div class="ctas" style="margin-top:20px">
+          <a class="cta cta-shop" href="https://lasser.gumroad.com/l/nmzoda" target="_blank" rel="noopener">
+            Starter auf Gumroad ansehen
+            <small>Endpreis und Steuern zeigt Gumroad im Checkout</small>
+          </a>
+          <a class="cta cta-wa" href="https://wa.me/4917630154793?text=RECHNER" target="_blank" rel="noopener">
+            Erst Gratis-Checkliste holen
+            <small>WhatsApp mit Codewort RECHNER</small>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <nav class="foot-links" aria-label="Rechtliches">
+      <a href="https://doublepeacemobility.de/#impressum" target="_blank" rel="noopener">Impressum</a>
+      <a href="https://doublepeacemobility.de/#datenschutz" target="_blank" rel="noopener">Datenschutz</a>
+      <a href="https://doublepeacemobility.de/" target="_blank" rel="noopener">doublepeacemobility.de</a>
+    </nav>
+    <p>Diese Seite ist Werbung für ein eigenes Produkt von DoublePeace Mobility (Inhaber: Mohamed Ibrahim). Der Fahrer-Check ist eine unverbindliche Selbsteinschätzung und ersetzt keine Beratung. Deine Antworten werden auf dieser Seite nicht gespeichert, nicht gesendet und nicht getrackt.</p>
+    <p>© DoublePeace Mobility</p>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var QUESTIONS = [
+    {
+      title: "Hast du Führerschein Klasse B – und ist deine Probezeit vorbei?",
+      sub: "Ohne Klasse B geht bei Pkw-Überführungen nichts. In der Probezeit ist ehrlich angeben Pflicht – manche Auftraggeber setzen sie als beendet voraus.",
+      options: [
+        { label: "Ja, Klasse B und Probezeit ist vorbei", points: 2,
+          gap: null },
+        { label: "Ja, Klasse B – aber noch in der Probezeit", points: 1,
+          gap: { level: "warn", text: "<strong>Probezeit läuft noch:</strong> Gib das bei jedem Auftraggeber ehrlich an und rechne damit, dass nicht jeder Auftrag für dich infrage kommt." } },
+        { label: "Nein, kein Klasse B", points: 0, blocker: true,
+          gap: { level: "bad", text: "<strong>Kein Klasse B:</strong> Das ist die Grundvoraussetzung für Pkw-Überführungen. Erst Führerschein machen, dann über Aufträge nachdenken." } }
+      ]
+    },
+    {
+      title: "Fährst du Schalter und Automatik sicher?",
+      sub: "Du weißt vorher nicht immer, was du überführst. Fremdes Auto, fremde Stadt, Zeitdruck – da muss beides sitzen.",
+      options: [
+        { label: "Ja, beides sicher – auch fremde Autos", points: 2,
+          gap: null },
+        { label: "Automatik sicher, Schalter unsicher", points: 1,
+          gap: { level: "warn", text: "<strong>Schalter unsicher:</strong> Nimm nur Automatik-Aufträge an, bis du Schalter sicher beherrschst. Ein fremdes Kundenauto ist kein Übungsfahrzeug." } },
+        { label: "Wenig Fahrpraxis, eher unsicher", points: 0,
+          gap: { level: "bad", text: "<strong>Wenig Fahrpraxis:</strong> Sammle erst sichere Kilometer im Alltag. Überführung heißt fremde Fahrzeuge unter Zeitdruck – das verzeiht wenig." } }
+      ]
+    },
+    {
+      title: "Hast du ein Gewerbe – oder bist du bereit, eins anzumelden?",
+      sub: "Als selbstständiger Überführungsfahrer arbeitest du auf eigene Rechnung. Ohne Gewerbe keine saubere Rechnung, keine Versicherung, kein Start.",
+      options: [
+        { label: "Gewerbe ist angemeldet", points: 2,
+          gap: null },
+        { label: "Noch nicht, aber ich melde es an", points: 1,
+          gap: { level: "warn", text: "<strong>Gewerbe noch offen:</strong> Anmeldung, Steuernummer und Versicherung klären, bevor du den ersten Auftrag zusagst – nicht danach." } },
+        { label: "Nein, ich will ohne Gewerbe starten", points: 0, blocker: true,
+          gap: { level: "bad", text: "<strong>Ohne Gewerbe geht es nicht:</strong> Regelmäßig gegen Geld für andere fahren ist eine gewerbliche Tätigkeit. Ohne Anmeldung riskierst du Ärger mit Finanzamt und Versicherung." } }
+      ]
+    },
+    {
+      title: "Rechnest du Rückfahrt, Hotel und Wartezeit in jeden Auftrag ein?",
+      sub: "Der Auftragspreis ist nur die halbe Rechnung. Anfahrt, Rückfahrt, Hotel und Wartezeiten fressen den Gewinn, wenn du sie nicht einplanst.",
+      options: [
+        { label: "Ja, ich rechne jeden Auftrag komplett durch", points: 2,
+          gap: null },
+        { label: "Bisher nicht – ab jetzt schon", points: 1,
+          gap: { level: "warn", text: "<strong>Kosten bisher übersehen:</strong> Gute Entscheidung, das zu ändern. Rechne ab dem ersten Auftrag Anfahrt, Rückfahrt, Hotel und Wartezeit ein – sonst arbeitest du für lau." } },
+        { label: "Nein, der Auftragspreis ist mein Verdienst", points: 0,
+          gap: { level: "bad", text: "<strong>Auftragspreis ≠ Verdienst:</strong> Wer Rückfahrt, Hotel und Wartezeit nicht einrechnet, zahlt am Ende drauf. Das ist der häufigste Anfängerfehler." } }
+      ]
+    },
+    {
+      title: "Was ist dein Ziel mit Überführungen?",
+      sub: "Sei ehrlich zu dir selbst – davon hängt ab, ob der Job dich trägt oder frustriert.",
+      options: [
+        { label: "Realistischer Einstieg, Schritt für Schritt", points: 2,
+          gap: null },
+        { label: "Hauptjob – ich weiß, Aufträge schwanken", points: 1,
+          gap: { level: "warn", text: "<strong>Hauptjob als Ziel:</strong> Möglich, aber plane keinen festen Monatslohn ein. Aufträge schwanken, Kosten laufen weiter – Rücklagen sind Pflicht." } },
+        { label: "Schnell reich werden / garantiert viel Geld", points: 0, blocker: true,
+          gap: { level: "bad", text: "<strong>„Schnell reich“ ist die falsche Erwartung:</strong> Überführung ist ehrliche Arbeit mit schwankenden Aufträgen. Wer dir garantierte Summen verspricht, will dir etwas verkaufen." } }
+      ]
+    }
+  ];
+
+  var answers = []; // nur im Speicher dieses Tabs, wird nirgends gespeichert
+  var current = 0;
+
+  var qTitle = document.getElementById("qTitle");
+  var qSub = document.getElementById("qSub");
+  var optionsBox = document.getElementById("options");
+  var progressLabel = document.getElementById("progressLabel");
+  var progressBar = document.getElementById("progressBar");
+  var progressWrap = document.getElementById("progressBarWrap");
+  var backBtn = document.getElementById("backBtn");
+  var questionView = document.getElementById("questionView");
+  var resultView = document.getElementById("resultView");
+
+  function renderQuestion(focus){
+    var q = QUESTIONS[current];
+    progressLabel.textContent = "Frage " + (current + 1) + " von " + QUESTIONS.length;
+    progressBar.style.width = ((current + 1) / QUESTIONS.length * 100) + "%";
+    progressWrap.setAttribute("aria-valuenow", String(current + 1));
+    backBtn.hidden = current === 0;
+    qTitle.textContent = q.title;
+    qSub.textContent = q.sub;
+    optionsBox.innerHTML = "";
+    q.options.forEach(function(opt, idx){
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "option" + (answers[current] === idx ? " selected" : "");
+      btn.setAttribute("aria-pressed", answers[current] === idx ? "true" : "false");
+      var dot = document.createElement("span");
+      dot.className = "dot";
+      dot.setAttribute("aria-hidden", "true");
+      var txt = document.createElement("span");
+      txt.textContent = opt.label;
+      btn.appendChild(dot);
+      btn.appendChild(txt);
+      btn.addEventListener("click", function(){ choose(idx); });
+      optionsBox.appendChild(btn);
+    });
+    if (focus) qTitle.focus({ preventScroll: true });
+  }
+
+  function choose(idx){
+    answers[current] = idx;
+    renderQuestion(false);
+    window.setTimeout(function(){
+      if (current < QUESTIONS.length - 1){
+        current += 1;
+        renderQuestion(true);
+      } else {
+        showResult();
+      }
+    }, 220);
+  }
+
+  backBtn.addEventListener("click", function(){
+    if (current > 0){ current -= 1; renderQuestion(true); }
+  });
+
+  function showResult(){
+    var score = 0, blockers = 0, gaps = [];
+    QUESTIONS.forEach(function(q, i){
+      var opt = q.options[answers[i]];
+      score += opt.points;
+      if (opt.blocker) blockers += 1;
+      if (opt.gap) gaps.push(opt.gap);
+    });
+
+    var title, verdict, next;
+    if (blockers > 0 || score <= 5){
+      title = "Noch nicht startklar.";
+      verdict = "Ehrlich gesagt: So solltest du noch keinen Auftrag annehmen. Das ist kein Urteil über dich – es heißt nur, dass erst die Grundlagen stimmen müssen. Die Punkte unten zeigen dir genau, was fehlt.";
+      next = "<strong>Dein nächster Schritt:</strong> Schließe erst die roten Punkte oben. Hol dir die Gratis-Checkliste per WhatsApp (Codewort RECHNER) und arbeite sie Punkt für Punkt ab – kaufen musst du dafür nichts.";
+    } else if (score <= 8){
+      title = "Fast startklar – Lücken schließen.";
+      verdict = "Die Basis stimmt, aber es gibt noch offene Punkte. Wenn du die jetzt klärst, startest du sauber statt mit Bauchschmerzen.";
+      next = "<strong>Dein nächster Schritt:</strong> Kläre die Punkte oben, hol dir die Gratis-Checkliste (Codewort RECHNER) – und rechne jeden Auftrag komplett durch, bevor du zusagst.";
+    } else {
+      title = "Startklar zum Rechnen.";
+      verdict = "Deine Voraussetzungen stimmen auf dem Papier. Trotzdem gilt: Kein Auftrag und kein Einkommen ist garantiert. Ob sich eine Fahrt lohnt, entscheidet allein die ehrliche Rechnung.";
+      next = "<strong>Dein nächster Schritt:</strong> Rechne jeden Auftrag komplett durch – Anfahrt, Rückfahrt, Hotel, Wartezeit. Die Gratis-Checkliste (Codewort RECHNER) hilft dir beim Start, der Starter-Rechner bei jeder einzelnen Fahrt.";
+    }
+
+    document.getElementById("scoreNum").textContent = String(score);
+    document.getElementById("scoreBadge").style.setProperty("--p", String(score * 10));
+    document.getElementById("resultTitle").textContent = title;
+    document.getElementById("resultVerdict").textContent = verdict;
+    document.getElementById("nextStep").innerHTML = next;
+
+    var list = document.getElementById("gapList");
+    list.innerHTML = "";
+    if (gaps.length === 0){
+      var li = document.createElement("li");
+      li.innerHTML = '<span class="mark ok">✓</span><span><strong>Keine Lücke gefunden:</strong> Führerschein, Fahrpraxis, Gewerbe, Kostenrechnung und Ziel passen. Jetzt zählt nur noch: jeden Auftrag ehrlich durchrechnen.</span>';
+      list.appendChild(li);
+    } else {
+      gaps.forEach(function(g){
+        var item = document.createElement("li");
+        var mark = g.level === "bad" ? "✕" : "!";
+        item.innerHTML = '<span class="mark ' + g.level + '">' + mark + '</span><span>' + g.text + '</span>';
+        list.appendChild(item);
+      });
+    }
+
+    questionView.hidden = true;
+    resultView.hidden = false;
+    document.getElementById("quizBox").scrollIntoView({ behavior: "smooth", block: "start" });
+    document.getElementById("resultTitle").focus({ preventScroll: true });
+  }
+
+  document.getElementById("restartBtn").addEventListener("click", function(){
+    answers = [];
+    current = 0;
+    resultView.hidden = true;
+    questionView.hidden = false;
+    renderQuestion(true);
+    document.getElementById("quizBox").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  renderQuestion(false);
+})();
+</script>
+</body>
+</html>
